@@ -141,18 +141,21 @@ p+p{margin-top:1cqw}
 .metric{margin:1cqw 0;font-size:max(14px,1.5cqw)}
 .metric strong,.reported strong{color:var(--accent-text);font-family:Bebas,sans-serif;font-size:2em;line-height:1}
 .cards + .aside{margin-top:2cqw}
-.proof img{height:auto;max-height:26cqw;object-fit:contain}
+.proof img{height:auto;max-height:29cqw;object-fit:contain}
+#burp .results{grid-template-columns:1fr 50%}
 .contract-chart .bars{height:16cqw}
 .race{margin-top:2.5cqw}
 @media(max-width:760px),(max-aspect-ratio:4/5){
  .evidence-table{font-size:12px;overflow-wrap:anywhere}
  .evidence-table th,.evidence-table td{padding:.5em .3em}
  .proof img{max-height:none}
+ #burp .results{grid-template-columns:1fr}
  .contract-chart .bars{height:36cqw}
  .metric{margin:1em 0}
  .caption{margin-top:.8em}
 }
-.zap-proof{margin-top:1.4cqw;grid-template-columns:1fr 47%;align-items:center}
+.zap-proof{margin-top:1.4cqw;grid-template-columns:1fr 54%;align-items:center}
+#zap h2{max-width:none}
 @media(max-width:760px),(max-aspect-ratio:4/5){.zap-proof{grid-template-columns:1fr;margin-top:1rem}}
 .validation-grid .evidence-table{font-size:max(11px,1.09cqw)}
 .validation-grid .evidence-table th,.validation-grid .evidence-table td{padding:.48em .55em}
