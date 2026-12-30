@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1a1a">
+<title>Secure E-Commerce · Soutenance</title>
+<link rel="stylesheet" href="style.css">
+<script src="notes.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="toolbar"><a href="#accueil" class="brand"><span>S</span> Secure E-Commerce</a><div class="toolbar-right"><label for="chapitre" class="sr">Aller à un chapitre</label><select id="chapitre"></select><button id="plein-ecran" type="button">Plein écran</button></div></header>
+<main id="presentation">
+<section class="slide cover" id="accueil" data-title="Page de garde">
+ <div class="intro"><p class="tag">ENSET Mohammedia · Sécurité des applications</p><h1>Secure<br>E‑Commerce<span>.</span></h1><p class="subtitle">Audit et sécurisation d’une boutique web et de son API REST</p><div class="authors">Mustapha Elmifdali · Oussama Felouach · Ayoub Elhouani<br>Professeur · À compléter</div><a class="button primary" href="#contexte">Commencer <b aria-hidden="true">→</b></a></div>
+ <div class="cover-visual coral"><span class="wall" aria-hidden="true">01</span><figure class="browser"><figcaption><i></i><i></i><i></i> Secure E-Commerce</figcaption><img src="assets/01-accueil.png" alt="Page d’accueil de la boutique Secure E-Commerce"></figure><p class="tag">Projet de module · Université Hassan II</p></div>
+</section>
+<section class="slide padded" id="contexte" data-title="Contexte et objectifs">
+ <p class="tag">Sécurité applicative</p><h2>Quels risques pour une boutique ?</h2>
+ <div class="cards"><article><h3>Confidentialité</h3><p>Réserver les commandes et les adresses à leurs destinataires autorisés.</p></article><article><h3>Contrôle d’accès</h3><p>Vérifier le compte et son rôle à chaque accès protégé.</p></article><article><h3>Intégrité</h3><p>Protéger le prix, le stock et les données envoyées à l’API.</p></article></div><p class="aside">Objectif de l’audit · relier chaque défaut confirmé à une correction et à une preuve.</p>
+</section>
+<section class="slide padded" id="boutique" data-title="Présentation de l’application">
+ <p class="tag">Application</p><h2>Du catalogue à la commande</h2><div class="demo-grid"><div class="demo-copy"><div class="tabs" aria-label="Captures de la boutique"><button data-image="02-catalogue" aria-pressed="true">Catalogue</button><button data-image="05-panier" aria-pressed="false">Panier</button><button data-image="08-compte" aria-pressed="false">Compte</button></div><p id="demo-text">Un visiteur peut parcourir le catalogue. Le compte USER gère son panier et consulte ses commandes.</p><p>Le compte ADMIN gère le catalogue et les statuts des commandes.</p></div><figure class="browser demo"><figcaption><i></i><i></i><i></i> Boutique locale · captures du projet</figcaption><img id="demo-image" src="assets/02-catalogue.png" alt="Capture du catalogue"></figure></div>
+</section>
+<section class="slide padded dark" id="architecture" data-title="Architecture technique">
+ <p class="tag">Architecture</p><h2>Les décisions de sécurité passent par l’API</h2>
+ <ol class="flow"><li><h3>React</h3><p>Le navigateur affiche la boutique et transmet les requêtes.</p></li><li><h3>Spring Boot</h3><p>Spring Security valide le JWT, les rôles et le propriétaire de la ressource.</p></li><li><h3>PostgreSQL</h3><p>La base conserve les comptes, les prix, les stocks et les commandes. Le port reste interne à Docker.</p></li></ol>
+ <p class="aside">Le serveur recalcule le total de la commande à partir des prix en base.</p>
+</section>
+<section class="slide padded" id="stride" data-title="Modélisation des menaces">
+ <p class="tag">Analyse des menaces</p><h2>16 menaces potentielles</h2>
+ <table class="evidence-table"><thead><tr><th scope="col">Famille STRIDE</th><th scope="col">Exemple dans la boutique</th><th scope="col">Protection</th></tr></thead><tbody><tr><th scope="row">Usurpation</th><td>Identité du compte</td><td>Validation du JWT</td></tr><tr><th scope="row">Modification</th><td>Total de commande</td><td>Prix recalculé côté serveur</td></tr><tr><th scope="row">Répudiation</th><td>Action d’administration</td><td>Journal de sécurité</td></tr><tr><th scope="row">Divulgation</th><td>Commande privée</td><td>Vérification du propriétaire</td></tr><tr><th scope="row">Déni de service</th><td>Tentatives répétées</td><td>Limitation des tentatives</td></tr><tr><th scope="row">Élévation</th><td>Fonction réservée à ADMIN</td><td>Vérification du rôle</td></tr></tbody></table><p class="caption">Actifs · comptes, jetons, prix, stock et commandes. Surfaces · formulaire de connexion, API et interface.</p><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/docs/threat-model-stride.md">Matrice STRIDE complète ↗</a>
+</section>
+<section class="slide padded" id="methodologie" data-title="Méthodologie d’audit">
+ <p class="tag">Audit sur l’instance locale</p><h2>De la menace à la preuve</h2>
+ <div class="cards"><article><h3>Cibler</h3><p>Partir de STRIDE et du contrat OpenAPI.</p></article><article><h3>Vérifier</h3><p>Croiser tests manuels, analyse dynamique et lecture du code.</p></article><article><h3>Mesurer</h3><p>Trier les alertes, corriger les défauts confirmés et comparer les résultats.</p></article></div><p class="metric"><strong>9 scénarios</strong> 57 contrôles de sécurité documentés</p><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/rapport_technique_FR.md">Méthodologie et résultats ↗</a>
+</section>
+<section class="slide padded" id="burp" data-title="Audit Burp Suite">
+ <p class="tag">Vérification manuelle</p><h2>Les permissions dans les réponses HTTP</h2>
+ <div class="results"><div><table class="evidence-table"><thead><tr><th scope="col">Accès observé</th><th scope="col">Résultat</th></tr></thead><tbody><tr><th scope="row">Sa propre commande</th><td>HTTP 200</td></tr><tr><th scope="row">Commande d’un autre client</th><td>HTTP 404</td></tr><tr><th scope="row">Fonction d’administration avec USER</th><td>HTTP 403</td></tr></tbody></table><p class="metric"><strong>5/5</strong> refus attendus</p></div><figure class="browser proof"><figcaption>Capture de l’audit · Réponse HTTP 404</figcaption><img src="assets/burp-reponse-404.png" alt="Extrait de Burp Suite affichant la réponse 404"></figure></div>
+</section>
+<section class="slide padded" id="zap" data-title="Audit OWASP ZAP">
+ <p class="tag">Analyse dynamique</p><h2>ZAP observe l’application en marche</h2>
+ <div class="cards"><article><h3>Passe 1</h3><p>Des alertes sur l’API et le frontend, dont une alerte SQL.</p></article><article><h3>Passe 3</h3><p>0 alerte de gravité faible ou supérieure.</p></article><article><h3>Passe 4</h3><p>Une erreur HTTP 500 confirmée lors d’un conflit dans le panier.</p></article></div><div class="results zap-proof"><p><b>Faux positif SQL</b> · la première commande avait vidé le panier, ce qui expliquait la réponse suivante.</p><figure class="browser proof"><figcaption>Exploration passive distincte · 1 faible, 5 informatives</figcaption><img src="assets/zap-alertes-passives.png" alt="Capture ZAP montrant six types d’alertes lors de l’exploration passive"></figure></div><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/results/zap/passe-3-api.html">Rapport ZAP · passe 3 ↗</a> · <a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/results/zap/passe-4-api.html">Rapport ZAP · passe 4 ↗</a>
+</section>
+<section class="slide padded" id="semgrep" data-title="Analyse Semgrep">
+ <p class="tag">Analyse statique</p><h2>Semgrep examine le code</h2>
+ <p class="metric"><strong>0</strong> signalement dans la dernière analyse locale enregistrée</p><table class="evidence-table"><thead><tr><th scope="col">Périmètre</th><th scope="col">Règles</th><th scope="col">Fichiers</th><th scope="col">Signalements</th></tr></thead><tbody><tr><th scope="row">Backend</th><td>152</td><td>58</td><td>0</td></tr><tr><th scope="row">Frontend</th><td>107</td><td>36</td><td>0</td></tr><tr><th scope="row">Infrastructure</th><td>56</td><td>7</td><td>0</td></tr></tbody></table><p class="caption">Source · journaux Semgrep locaux, analyse mon-test-semgrep.</p>
+</section>
+<section class="slide padded" id="schemathesis" data-title="Tests Schemathesis">
+ <p class="tag">Tests de conformité</p><h2>Les réponses respectent-elles OpenAPI ?</h2>
+ <div class="results contract-chart"><div><p class="chart-title">Schemathesis · Échecs uniques par profil et par passe</p>
+ <div class="bars" role="img" aria-label="Visiteur, USER, ADMIN. Passe 1 : 28, 25, 34. Passe 2 : 5, 4, 8. Passe 3 : 5, 3, 5.">
+ <div><span style="--n:28">28</span><span style="--n:25">25</span><span style="--n:34">34</span><b>Passe 1</b></div><div><span style="--n:5">5</span><span style="--n:4">4</span><span style="--n:8">8</span><b>Passe 2</b></div><div><span style="--n:5">5</span><span style="--n:3">3</span><span style="--n:5">5</span><b>Passe 3</b></div></div>
+ <p class="legend"><span>Visiteur</span><span>USER</span><span>ADMIN</span></p></div>
+ <div><h3>Campagne fonctionnelle locale</h3><p class="reported"><strong>21/21</strong> opérations · <strong>25/25</strong> cas réussis</p><p class="caption">Bilan communiqué par l’auteur. Journal de cette exécution à joindre.</p><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/rapport_technique_FR.md">Trois passes archivées ↗</a></div></div>
+</section>
+<section class="slide padded" id="vulnerabilites" data-title="Vulnérabilités confirmées">
+ <p class="tag">Audit initial · OWASP Top 10 2025</p><h2>Quatre défauts confirmés</h2>
+ <table class="evidence-table"><thead><tr><th scope="col">Défaut</th><th scope="col">Catégorie</th><th scope="col">Impact</th><th scope="col">Gravité</th></tr></thead><tbody><tr><th scope="row">VULN-01 · Survente</th><td>A06 · Conception</td><td>Stock vendu au-delà du disponible</td><td>Moyenne</td></tr><tr><th scope="row">VULN-02 · Erreur sur requête mal formée</th><td>A10 · Gestion des exceptions</td><td>Erreur interne et bruit dans les journaux</td><td>Moyenne</td></tr><tr><th scope="row">VULN-03 · Caractères de contrôle acceptés</th><td>A05 · Injection</td><td>Affichage potentiellement trompeur</td><td>Basse</td></tr><tr><th scope="row">VULN-04 · En-têtes d’isolation absents</th><td>A02 · Configuration</td><td>Isolation des ressources incomplète</td><td>Basse</td></tr></tbody></table><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/rapport_audit_FR.md">Fiches des vulnérabilités ↗</a>
+</section>
+<section class="slide padded dark" id="corrections" data-title="Corrections implémentées">
+ <p class="tag">Race condition · Verrou pessimiste</p><h2>Le stock est relu sous verrou</h2>
+ <div class="compare race"><article><p class="tag">Avant · accès concurrent</p><h3>Les deux lisent 6</h3><p>Commande A · 4 unités acceptées.<br>Commande B · 4 unités acceptées.</p><p><b>8 unités vendues pour 6.</b></p></article><article><p class="tag">Après · accès sérialisé</p><h3>A verrouille, B attend</h3><p>A relit 6, retire 4 et valide.<br>B obtient le verrou, relit 2 et reçoit 409.</p><p><b>4 vendues, 2 restantes.</b></p></article></div><p class="caption">Spring Data JPA · PESSIMISTIC_WRITE dans la transaction de commande.</p><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/backend/src/main/java/ma/enset/securecommerce/product/ProductRepository.java">Verrou dans le code ↗</a>
+</section>
+<section class="slide padded" id="validation" data-title="Validation et OWASP ASVS">
+ <p class="tag">Preuves avant/après · OWASP ASVS 5.0.0</p><h2>Validation et conformité</h2>
+ <div class="results validation-grid">
+  <div><h3>Résultats ciblés</h3><table class="evidence-table"><thead><tr><th scope="col">Contrôle</th><th scope="col">Avant</th><th scope="col">Après</th></tr></thead><tbody><tr><th scope="row">Survente</th><td>30 séries avec survente sur 30</td><td>30 séries conformes sur 30</td></tr><tr><th scope="row">Requêtes mal formées</th><td>12 erreurs HTTP 500 sur 90</td><td>0 erreur HTTP 500 sur 90</td></tr><tr><th scope="row">Caractères de contrôle</th><td>693 refus sur 1 365</td><td>1 365 refus sur 1 365</td></tr><tr><th scope="row">CORP et COEP</th><td>En-têtes signalés absents</td><td>En-têtes présents sur les cibles</td></tr><tr><th scope="row">Conflit du panier · suivi ZAP</th><td>711 erreurs HTTP 500 sur 1 200</td><td>0 erreur HTTP 500 · 617 réponses 409</td></tr></tbody></table><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/README.md">Corrections et preuves ↗</a></div>
+  <div><p class="metric"><strong>24/28</strong> exigences conformes</p><h3>Quatre écarts</h3><ul class="checks"><li>TLS et HSTS · version locale en HTTP</li><li>Double authentification absente</li><li>Adresse déjà inscrite signalée</li></ul><a class="source" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/docs/asvs-matrix.md">Matrice ASVS complète ↗</a></div>
+ </div>
+ <p class="caption">20 tests d’intégration réussis selon le README. Le journal JUnit à 18 tests correspond à une version antérieure.</p>
+</section>
+<section class="slide close" id="conclusion" data-title="Conclusion"><div><p class="tag">Conclusion · Limites</p><h2>Une correction se prouve.</h2><p>Les protections d’accès et les corrections ont été vérifiées dans le périmètre local. Des risques subsistent autour du stockage du jeton dans le navigateur et des compteurs de tentatives en mémoire.</p><a class="button" href="https://github.com/Mustapha-ELMIFDALI/secure-ecommerce/blob/40f8d72f9872a84f34cf4c9c4c49adf1fcf68bc0/reports/rapport_audit_secure_ecommerce_FR.pdf">Rapport d’audit ↗</a></div><footer class="coral">Secure E-Commerce · Merci pour votre attention</footer></section>
+</main>
+<nav class="controls" aria-label="Navigation de la présentation"><button id="precedent" type="button" aria-label="Chapitre précédent">←</button><span id="progression" aria-live="polite"></span><button id="suivant" type="button" aria-label="Chapitre suivant">→</button></nav>
+<div class="notes-access"><button id="ouvrir-notes" type="button" aria-haspopup="dialog">Détails et notes pour l’oral</button></div>
+<dialog id="notes" aria-labelledby="titre-notes">
+ <header class="notes-header coral"><p class="tag">Détails du chapitre</p><form method="dialog"><button type="submit" autofocus>Fermer</button></form></header>
+ <div class="notes-body"><h2 id="titre-notes"></h2><div id="contenu-notes"></div></div>
+</dialog>
+</body>
+</html>

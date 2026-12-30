@@ -1,0 +1,79 @@
+const oralContent = {
+  accueil: [
+    "Développé une boutique fictive dotée d’une API REST.",
+    "Le projet sert de terrain pour étudier la sécurité des comptes, commandes et du stock.",
+    "Annoncer le fil de la soutenance, du développement à la validation ASVS."
+  ],
+  contexte: [
+    "Défini trois objectifs sur les données privées, les droits et les règles métier.",
+    "Un catalogue public et une commande privée imposent des règles différentes.",
+    "L’audit relie chaque défaut confirmé à une correction et à une preuve."
+  ],
+  boutique: [
+    "Préparé une démonstration en trois écrans, catalogue, panier et compte.",
+    "Ces écrans illustrent la différence entre visiteur et utilisateur authentifié.",
+    "Le rôle ADMIN dispose de fonctions de gestion. L’API autorise chaque action."
+  ],
+  architecture: [
+    "Déployé React, Spring Boot et PostgreSQL, avec Spring Security sur l’API.",
+    "Le navigateur présente le JWT. Le serveur décide selon le rôle et le propriétaire.",
+    "Le calcul du total utilise les prix du serveur. La base est accessible sur le réseau interne."
+  ],
+  stride: [
+    "Classé 16 menaces potentielles selon les six familles STRIDE.",
+    "La méthode guide le choix des contrôles avant les tests. Une menace décrit ce qui pourrait arriver.",
+    "Expliquer la divulgation possible d’une commande et la vérification de son propriétaire."
+  ],
+  methodologie: [
+    "Combiné l’audit manuel, l’analyse dynamique, l’analyse statique et les tests du contrat.",
+    "Chaque outil observe une partie différente du comportement de l’application.",
+    "Le groupe a documenté 9 scénarios et 57 contrôles, puis a mesuré les corrections."
+  ],
+  burp: [
+    "Observé les réponses de l’API dans Burp Suite. La capture montre le résultat 404 enregistré.",
+    "Les codes permettent d’établir quels accès le serveur autorise.",
+    "La commande du propriétaire répond 200. Le contrôle d’une commande tierce répond 404 et une route réservée à ADMIN répond 403 pour USER."
+  ],
+  zap: [
+    "Analysé le serveur en fonctionnement avec OWASP ZAP. Les rapports distinguent les passes.",
+    "Une alerte signale un comportement à examiner. La vérification du panier explique le faux positif SQL.",
+    "La passe 3 rapporte zéro alerte de gravité faible ou supérieure. La passe 4 a détecté un HTTP 500 de concurrence, corrigé puis testé séparément."
+  ],
+  semgrep: [
+    "Appliqué les règles d’analyse statique aux fichiers du backend, du frontend et de l’infrastructure.",
+    "Les règles identifient des motifs à examiner dans leur contexte.",
+    "Le dernier ensemble de journaux locaux indique 315 règles et zéro signalement. Le chiffre décrit la couverture de cette exécution."
+  ],
+  schemathesis: [
+    "Comparé les réponses à OpenAPI. Le graphique historique regroupe les écarts uniques de trois passes.",
+    "Un écart indique une différence avec le contrat. Il faut lire la réponse et la règle métier avant de conclure.",
+    "L’auteur communique 21 opérations sur 21 et 25 cas sur 25 pour la campagne fonctionnelle. Le journal de cette exécution reste à joindre."
+  ],
+  vulnerabilites: [
+    "Documenté les quatre défauts du rapport initial, avec la catégorie OWASP, l’impact et la gravité.",
+    "La catégorie décrit la nature du défaut. La gravité indique son importance dans le périmètre du projet.",
+    "La survente et la gestion des requêtes mal formées sont classées moyennes. Les caractères de contrôle et les en-têtes d’isolation sont classés bas."
+  ],
+  corrections: [
+    "Ajouté un verrou pessimiste à la lecture du stock effectuée dans la transaction.",
+    "Avant, deux commandes pouvaient lire la même quantité. Le verrou fait attendre la seconde jusqu’à la fin de la première.",
+    "La seconde relit un stock de deux unités et reçoit HTTP 409. Ailleurs, le serveur normalise les erreurs 400, filtre les caractères dangereux et ajoute CORP et COEP."
+  ],
+  validation: [
+    "Comparé les résultats avant et après pour chaque défaut avec les preuves ciblées du dépôt.",
+    "Une série de résultats mesure le comportement précis qui posait problème.",
+    "Le test de suivi du panier ramène les 711 erreurs 500 à zéro sur 1 200 séries. L’API renvoie un 409 lorsque le conflit se produit. La matrice ASVS compte 24 exigences conformes sur 28 : authentification 6/8, sessions 6/6, accès 5/5, validation 3/3 et configuration 4/6. Les écarts concernent TLS, HSTS, le second facteur et le signalement des adresses déjà inscrites."
+  ],
+  conclusion: [
+    "Relié les menaces, les constats, les corrections et leurs preuves.",
+    "Le périmètre est local. Le stockage du jeton et les compteurs en mémoire restent des risques à traiter selon le contexte de déploiement.",
+    "Conclure sur les protections vérifiées et préparer l’explication de sa contribution réelle."
+  ]
+};
+
+const chapterNotes = Object.fromEntries(
+  Object.entries(oralContent).map(([id, content]) => [
+    id,
+    ["Qu’avons-nous fait ?", "Pourquoi ?", "Quel résultat ?"].map((label, index) => [label, content[index]])
+  ])
+);
