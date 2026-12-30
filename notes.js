@@ -55,9 +55,9 @@ const oralContent = {
     "Chaque carte renvoie à sa fiche de preuve. La matrice ne donne pas de correspondance directe pour les caractères Unicode ni pour les en-têtes CORP et COEP."
   ],
   vulnerabilites: [
-    "Documenté les quatre défauts du rapport initial, avec la catégorie OWASP, l’impact et la gravité.",
+    "Retenu trois exemples du rapport initial pour cette diapositive, avec la catégorie OWASP, l’impact et la gravité.",
     "La catégorie décrit la nature du défaut. La gravité indique son importance dans le périmètre du projet.",
-    "La survente et la gestion des requêtes mal formées sont classées moyennes. Les caractères de contrôle et les en-têtes d’isolation sont classés bas."
+    "La survente et la gestion des requêtes mal formées sont classées moyennes. Le défaut lié aux en-têtes d’isolation est classé bas."
   ],
   corrections: [
     "Ajouté un verrou pessimiste à la lecture du stock effectuée dans la transaction.",
