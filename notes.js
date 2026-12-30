@@ -61,7 +61,7 @@ const oralContent = {
   ],
   corrections: [
     "Ajouté un verrou pessimiste à la lecture du stock effectuée dans la transaction.",
-    "Avant, deux commandes pouvaient lire la même quantité. Le verrou fait attendre la seconde jusqu’à la fin de la première.",
+    "Avant, les produits étaient chargés avant la prise du verrou. Même si B attendait le verrou, Hibernate pouvait réutiliser le stock de 6 déjà chargé. Après correction, la première lecture se fait sous verrou, ce qui force B à lire le stock à jour de 2.",
     "La seconde relit un stock de deux unités et reçoit HTTP 409. Ailleurs, le serveur normalise les erreurs 400, filtre les caractères dangereux et ajoute CORP et COEP."
   ],
   validation: [
