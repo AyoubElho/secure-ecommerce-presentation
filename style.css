@@ -303,3 +303,8 @@ body{background:#0a1325}
  .measure-grid h3{font-size:1.65cqw}
  .caption,.source{font-size:max(12px,1.17cqw)}
 }
+
+.schemathesis-proof{margin-top:.7em}
+.schemathesis-proof a{display:block}
+.schemathesis-proof img{width:180%;height:12cqw;object-position:left bottom}
+@media(max-width:760px),(max-aspect-ratio:4/5){.schemathesis-proof img{height:38cqw}}

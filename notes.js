@@ -21,7 +21,7 @@ const oralContent = {
   ],
   stride: [
     "Classé 16 menaces potentielles selon les six familles STRIDE.",
-    "La méthode guide le choix des contrôles avant les tests. Une menace décrit ce qui pourrait arriver.",
+    "La méthode guide le choix des contrôles avant les tests. Une menace décrit ce qui pourrait arriver. On évalue la vraisemblance et l’impact avant de vérifier les protections. Actifs sensibles : identifiants, jetons, commandes, prix et stock. Surfaces : formulaires, panier et routes REST publiques, privées et ADMIN.",
     "Expliquer la divulgation possible d’une commande et la vérification de son propriétaire."
   ],
   methodologie: [
@@ -47,7 +47,7 @@ const oralContent = {
   schemathesis: [
     "Comparé les réponses à OpenAPI. Le graphique historique regroupe les écarts uniques de trois passes.",
     "Un écart indique une différence avec le contrat. Il faut lire la réponse et la règle métier avant de conclure.",
-    "L’auteur communique 21 opérations sur 21 et 25 cas sur 25 pour la campagne fonctionnelle. Le journal de cette exécution reste à joindre."
+    "Le journal du 30 décembre confirme 21 opérations sur 21 et 25 cas fonctionnels réussis. Les codes et les réponses ont été comparés à OpenAPI. Cette campagne ne mesure pas la résistance à une attaque. Dans les campagnes historiques, les écarts restants comprennent les quantités non entières, les mots de passe courants refusés et l’ordre des contrôles HTTP."
   ],
   vulnerabilites: [
     "Documenté les quatre défauts du rapport initial, avec la catégorie OWASP, l’impact et la gravité.",
@@ -62,7 +62,7 @@ const oralContent = {
   validation: [
     "Comparé les résultats avant et après pour chaque défaut avec les preuves ciblées du dépôt.",
     "Une série de résultats mesure le comportement précis qui posait problème.",
-    "Le test de suivi du panier ramène les 711 erreurs 500 à zéro sur 1 200 séries. L’API renvoie un 409 lorsque le conflit se produit. "
+    "Survente : 30 séries avec survente sur 30 avant, zéro sur 30 après. Panier : sur 1 200 séries par version, les erreurs 500 passent de 711 à zéro, avec 617 réponses 409 après correction. Les 18 tests JUnit réussis figurent dans le journal archivé ; les 20 réussis sont documentés par le README après les ajouts. "
   ],
   asvs: [
     "Comparé 28 exigences de la matrice ASVS 5.0.0 aux protections et aux preuves du projet.",

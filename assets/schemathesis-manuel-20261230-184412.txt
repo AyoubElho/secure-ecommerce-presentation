@@ -1,0 +1,29 @@
+API locale — http://127.0.0.1:8480 — 21 opérations documentées
+OK — Catalogue, 5 produits par page — HTTP 200, conforme à OpenAPI
+OK — Catalogue, tri par prix croissant, 10 produits par page — HTTP 200, conforme à OpenAPI
+OK — POST /api/auth/login — HTTP 200, conforme à OpenAPI
+OK — GET /api/admin/users — HTTP 200, conforme à OpenAPI
+OK — POST /api/auth/register — HTTP 201, conforme à OpenAPI
+Compte fictif créé — contrat-4efc3db79014@example.com
+OK — POST /api/auth/login — HTTP 200, conforme à OpenAPI
+OK — GET /api/users/me — HTTP 200, conforme à OpenAPI
+OK — PUT /api/users/me — HTTP 200, conforme à OpenAPI
+OK — POST /api/products — HTTP 201, conforme à OpenAPI
+OK — GET /api/products/{id} — HTTP 200, conforme à OpenAPI
+OK — PUT /api/products/{id} — HTTP 200, conforme à OpenAPI
+OK — GET /api/cart — HTTP 200, conforme à OpenAPI
+OK — POST /api/cart/items — HTTP 201, conforme à OpenAPI
+OK — PUT /api/cart/items/{id} — HTTP 200, conforme à OpenAPI
+OK — DELETE /api/cart/items/{id} — HTTP 204, conforme à OpenAPI
+OK — POST /api/cart/items — HTTP 201, conforme à OpenAPI
+OK — POST /api/orders — HTTP 201, conforme à OpenAPI
+Commande fictive créée — nº 2
+OK — GET /api/orders — HTTP 200, conforme à OpenAPI
+OK — GET /api/orders/{id} — HTTP 200, conforme à OpenAPI
+OK — GET /api/admin/orders — HTTP 200, conforme à OpenAPI
+OK — PATCH /api/admin/orders/{id}/status — HTTP 200, conforme à OpenAPI
+OK — DELETE /api/products/{id} — HTTP 204, conforme à OpenAPI
+OK — PUT /api/users/me/password — HTTP 204, conforme à OpenAPI
+OK — POST /api/auth/login — HTTP 200, conforme à OpenAPI
+OK — POST /api/auth/logout — HTTP 204, conforme à OpenAPI
+Bilan — 21/21 opérations vérifiées, 25 cas réussis.
