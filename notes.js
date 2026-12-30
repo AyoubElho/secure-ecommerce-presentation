@@ -32,22 +32,27 @@ const oralContent = {
   burp: [
     "Observé les réponses de l’API dans Burp Suite. La capture montre le résultat 404 enregistré.",
     "Les codes permettent d’établir quels accès le serveur autorise.",
-    "La commande du propriétaire répond 200. Le contrôle d’une commande tierce répond 404 et une route réservée à ADMIN répond 403 pour USER."
+    "Le contrôle manuel archivé concerne la version finale. Le propriétaire obtient 200 et les cinq cas non autorisés obtiennent les refus attendus. Burp ne détecte aucun des quatre défauts confirmés."
   ],
   zap: [
     "Analysé le serveur en fonctionnement avec OWASP ZAP. Les rapports distinguent les passes.",
     "Une alerte signale un comportement à examiner. La vérification du panier explique le faux positif SQL.",
-    "La passe 3 rapporte zéro alerte de gravité faible ou supérieure. La passe 4 a détecté un HTTP 500 de concurrence, corrigé puis testé séparément."
+    "La passe 1 contribue à identifier VULN-02 et VULN-04. Après correction, la passe 3 rapporte zéro alerte de gravité faible ou supérieure. La passe 4 a détecté un HTTP 500 de concurrence, corrigé puis testé séparément."
   ],
   semgrep: [
     "Appliqué les règles d’analyse statique aux fichiers du backend, du frontend et de l’infrastructure.",
     "Les règles identifient des motifs à examiner dans leur contexte.",
-    "Le dernier ensemble de journaux locaux indique 315 règles et zéro signalement. Le chiffre décrit la couverture de cette exécution."
+    "La passe 1 et le dernier scan signalent zéro résultat. La dernière analyse applique 315 règles sur 101 fichiers. Aucun des quatre défauts confirmés ne vient de Semgrep. Le chiffre décrit la couverture de cette exécution."
   ],
   schemathesis: [
-    "Comparé les réponses à OpenAPI. Le graphique historique regroupe les écarts uniques de trois passes.",
+    "Comparé les réponses à OpenAPI. La passe 1 révèle les erreurs serveur avec ZAP. La passe 2 signale l’acceptation de caractères Unicode de contrôle. Le graphique suit les écarts par profil.",
     "Un écart indique une différence avec le contrat. Il faut lire la réponse et la règle métier avant de conclure.",
     "Le journal du 30 décembre confirme 21 opérations sur 21 et 25 cas fonctionnels réussis. Les codes et les réponses ont été comparés à OpenAPI. Cette campagne ne mesure pas la résistance à une attaque. Dans les campagnes historiques, les écarts restants comprennent les quantités non entières, les mots de passe courants refusés et l’ordre des contrôles HTTP."
+  ],
+  "resultats-initiaux": [
+    "Relevé quatre constats dans les premières passes et dans le test ciblé de concurrence.",
+    "JUnit a révélé la survente anticipée dans M05. Les outils automatiques ont relevé les erreurs serveur liées à M14, les caractères Unicode acceptés et les en-têtes manquants.",
+    "Chaque carte renvoie à sa fiche de preuve. La matrice ne donne pas de correspondance directe pour les caractères Unicode ni pour les en-têtes CORP et COEP."
   ],
   vulnerabilites: [
     "Documenté les quatre défauts du rapport initial, avec la catégorie OWASP, l’impact et la gravité.",
