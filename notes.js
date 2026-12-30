@@ -62,7 +62,12 @@ const oralContent = {
   validation: [
     "Comparé les résultats avant et après pour chaque défaut avec les preuves ciblées du dépôt.",
     "Une série de résultats mesure le comportement précis qui posait problème.",
-    "Le test de suivi du panier ramène les 711 erreurs 500 à zéro sur 1 200 séries. L’API renvoie un 409 lorsque le conflit se produit. La matrice ASVS compte 24 exigences conformes sur 28 : authentification 6/8, sessions 6/6, accès 5/5, validation 3/3 et configuration 4/6. Les écarts concernent TLS, HSTS, le second facteur et le signalement des adresses déjà inscrites."
+    "Le test de suivi du panier ramène les 711 erreurs 500 à zéro sur 1 200 séries. L’API renvoie un 409 lorsque le conflit se produit. "
+  ],
+  asvs: [
+    "Comparé 28 exigences de la matrice ASVS 5.0.0 aux protections et aux preuves du projet.",
+    "La matrice mesure la conformité des exigences sélectionnées. Les tests ciblés complètent ces preuves.",
+    "24 exigences sur 28 sont conformes, soit 85,7 %. Les quatre écarts concernent TLS, HSTS, le second facteur et les adresses déjà inscrites."
   ],
   conclusion: [
     "Relié les menaces, les constats, les corrections et leurs preuves.",
