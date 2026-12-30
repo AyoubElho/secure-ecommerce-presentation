@@ -50,9 +50,9 @@ const oralContent = {
     "Le journal du 30 décembre confirme 21 opérations sur 21 et 25 cas fonctionnels réussis. Les codes et les réponses ont été comparés à OpenAPI. Cette campagne ne mesure pas la résistance à une attaque. Dans les campagnes historiques, les écarts restants comprennent les quantités non entières, les mots de passe courants refusés et l’ordre des contrôles HTTP."
   ],
   "resultats-initiaux": [
-    "Relevé quatre constats dans les premières passes et dans le test ciblé de concurrence.",
-    "JUnit a révélé la survente anticipée dans M05. Les outils automatiques ont relevé les erreurs serveur liées à M14, les caractères Unicode acceptés et les en-têtes manquants.",
-    "Chaque carte renvoie à sa fiche de preuve. La matrice ne donne pas de correspondance directe pour les caractères Unicode ni pour les en-têtes CORP et COEP."
+    "Présenté trois constats issus des premières passes et du test ciblé de concurrence.",
+    "JUnit a révélé la survente anticipée dans M05. Les outils automatiques ont relevé les erreurs serveur liées à M14 et les en-têtes manquants.",
+    "Chaque carte renvoie à sa fiche de preuve. La matrice ne donne pas de correspondance directe pour les en-têtes CORP et COEP."
   ],
   vulnerabilites: [
     "Retenu trois exemples du rapport initial pour cette diapositive, avec la catégorie OWASP, l’impact et la gravité.",
