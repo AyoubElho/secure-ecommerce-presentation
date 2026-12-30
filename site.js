@@ -3,6 +3,7 @@ const select = document.querySelector("#chapitre");
 const previous = document.querySelector("#precedent");
 const next = document.querySelector("#suivant");
 const progress = document.querySelector("#progression");
+const partLabel = document.querySelector("#partie");
 const fullScreen = document.querySelector("#plein-ecran");
 const notes = document.querySelector("#notes");
 const notesTitle = document.querySelector("#titre-notes");
@@ -10,7 +11,7 @@ const notesContent = document.querySelector("#contenu-notes");
 let position = 0;
 
 for (const [index, chapter] of chapters.entries()) {
-  select.add(new Option(chapter.dataset.title, index));
+  select.add(new Option(String(index + 1).padStart(2, "0") + " · " + chapter.dataset.title, index));
 }
 
 function render() {
@@ -22,6 +23,7 @@ function render() {
   chapters.forEach((chapter, index) => { chapter.hidden = index !== position; });
   if (document.activeElement.closest(".slide[hidden]")) document.activeElement.blur();
   select.value = position;
+  partLabel.textContent = chapters[position].dataset.part;
   previous.disabled = position === 0;
   next.disabled = position === chapters.length - 1;
   progress.textContent = String(position + 1).padStart(2, "0") + " / " + chapters.length;
