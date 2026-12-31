@@ -23,11 +23,25 @@
  <div class="goals"><article class="pill"><span class="cap"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><div><h3>Confidentialité</h3><p>Commandes et adresses des clients.</p></div></article><article class="pill"><span class="cap"><svg class="ico" aria-hidden="true"><use href="#i-key-round"/></svg></span><div><h3>Contrôle d’accès</h3><p>Identité, rôle et propriétaire de la ressource.</p></div></article><article class="pill"><span class="cap"><svg class="ico" aria-hidden="true"><use href="#i-tag"/></svg></span><div><h3>Intégrité</h3><p>Prix, quantités et stock gérés côté serveur.</p></div></article></div>
  <p class="takeaway">Une correction est validée quand un test montre son effet.</p>
 </section>
-<section class="slide" id="boutique" data-part="01 / Présentation du projet" data-title="Présentation de l’application">
- <header class="head"><div class="title"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><h2>Une boutique, <span>trois parcours</span></h2></div><p class="tag"><span>Application</span></p></header>
+<section class="slide" id="boutique" data-part="01 / Présentation du projet" data-title="Catalogue">
+ <header class="head"><div class="title"><svg class="ico" aria-hidden="true"><use href="#i-store"/></svg><h2>Consulter le <span>catalogue</span></h2></div><p class="tag"><span>Application</span></p></header>
  <div class="demo">
-  <div class="demo-copy"><div class="tabs" role="group" aria-label="Captures de la boutique"><button type="button" data-image="02-catalogue" aria-pressed="true">Catalogue</button><button type="button" data-image="05-panier" aria-pressed="false">Panier</button><button type="button" data-image="08-compte" aria-pressed="false">Compte</button></div><p id="demo-text">Un visiteur peut parcourir le catalogue. Le compte USER gère son panier et consulte ses commandes.</p><p>Le compte ADMIN gère le catalogue et les statuts des commandes.</p></div>
-  <figure class="shot"><img id="demo-image" src="assets/02-catalogue.png" alt="Capture du catalogue"><figcaption>Boutique locale · captures du projet</figcaption></figure>
+  <div class="demo-copy"><p class="demo-access">Visiteur · accès public</p><p>Les visiteurs peuvent consulter les produits et filtrer le catalogue par catégorie ou par prix.</p><p>Le catalogue est public. La gestion des produits est réservée au rôle ADMIN.</p></div>
+  <figure class="shot"><img src="assets/02-catalogue.png" alt="Catalogue de Secure E-Commerce avec les catégories et les filtres"><figcaption>Boutique locale · Catalogue</figcaption></figure>
+ </div>
+</section>
+<section class="slide" id="panier-demo" data-part="01 / Présentation du projet" data-title="Panier">
+ <header class="head"><div class="title"><svg class="ico" aria-hidden="true"><use href="#i-shopping-cart"/></svg><h2>Gérer son <span>panier</span></h2></div><p class="tag"><span>Application</span></p></header>
+ <div class="demo">
+  <div class="demo-copy"><p class="demo-access">Client · rôle USER</p><p>Le client connecté ajoute des produits, change les quantités et passe une commande fictive.</p><p>L’API vérifie le propriétaire du panier et calcule le total avec les prix en base.</p></div>
+  <figure class="shot"><img src="assets/05-panier.png" alt="Panier de la boutique avec ses articles et le récapitulatif"><figcaption>Boutique locale · Panier</figcaption></figure>
+ </div>
+</section>
+<section class="slide" id="compte-demo" data-part="01 / Présentation du projet" data-title="Compte">
+ <header class="head"><div class="title"><svg class="ico" aria-hidden="true"><use href="#i-user-round"/></svg><h2>Consulter son <span>compte</span></h2></div><p class="tag"><span>Application</span></p></header>
+ <div class="demo">
+  <div class="demo-copy"><p class="demo-access">Client · espace privé</p><p>Le client retrouve son profil et ses propres commandes.</p><p>L’API contrôle l’identité et les droits du compte avant de retourner ces données.</p></div>
+  <figure class="shot"><img src="assets/08-compte.png" alt="Espace compte de la boutique Secure E-Commerce"><figcaption>Boutique locale · Compte</figcaption></figure>
  </div>
 </section>
 <section class="slide" id="architecture" data-part="01 / Présentation du projet" data-title="Architecture technique">

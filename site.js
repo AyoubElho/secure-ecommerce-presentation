@@ -88,20 +88,4 @@ document.addEventListener("fullscreenchange", () => {
   fullScreen.textContent = document.fullscreenElement ? "Quitter le plein écran" : "Plein écran";
 });
 
-const demoImages = {
-  "02-catalogue": ["Catalogue", "Un visiteur peut parcourir le catalogue. Le compte USER gère son panier et consulte ses commandes."],
-  "05-panier": ["Panier", "Le client ajuste son panier et confirme une commande fictive."],
-  "08-compte": ["Compte", "Le client retrouve son profil et ses propres commandes."]
-};
-const demoButtons = [...document.querySelectorAll("[data-image]")];
-for (const button of demoButtons) {
-  button.addEventListener("click", () => {
-    const image = document.querySelector("#demo-image");
-    const [title, description] = demoImages[button.dataset.image];
-    image.src = "assets/" + button.dataset.image + ".png";
-    image.alt = "Capture · " + title;
-    document.querySelector("#demo-text").textContent = description;
-    demoButtons.forEach(item => item.setAttribute("aria-pressed", item === button));
-  });
-}
 render();

@@ -10,9 +10,19 @@ const oralContent = {
     "L’audit relie chaque défaut confirmé à une correction et à une preuve."
   ],
   boutique: [
-    "Préparé une démonstration en trois écrans, catalogue, panier et compte.",
-    "Ces écrans illustrent la différence entre visiteur et utilisateur authentifié.",
-    "Le rôle ADMIN dispose de fonctions de gestion. L’API autorise chaque action."
+    "Montré la liste des produits et les filtres du catalogue.",
+    "Le catalogue doit rester disponible pour les visiteurs.",
+    "La consultation est publique. L’API réserve la gestion des produits à ADMIN."
+  ],
+  "panier-demo": [
+    "Montré l’ajout de produits, les quantités et le total avant commande.",
+    "Le panier appartient au compte connecté et les valeurs de la commande doivent rester fiables.",
+    "L’API vérifie le propriétaire, contrôle les quantités et calcule le total avec les prix en base."
+  ],
+  "compte-demo": [
+    "Montré le profil et l’accès aux commandes du compte connecté.",
+    "Les informations du compte et les commandes contiennent des données privées.",
+    "Le serveur vérifie l’identité et les droits avant de retourner les données."
   ],
   architecture: [
     "Déployé React, Spring Boot et PostgreSQL, avec Spring Security sur l’API.",
