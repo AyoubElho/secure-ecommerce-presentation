@@ -60,9 +60,9 @@ const oralContent = {
     "Chaque carte renvoie à sa fiche de preuve. La matrice ne donne pas de correspondance directe pour les en-têtes CORP et COEP."
   ],
   vulnerabilites: [
-    "Retenu trois exemples du rapport initial pour cette diapositive, avec la catégorie OWASP, l’impact et la gravité.",
+    "Présenté les quatre défauts du rapport initial avec leur catégorie OWASP, leur gravité et leur correction.",
     "La catégorie décrit la nature du défaut. La gravité indique son importance dans le périmètre du projet.",
-    "La survente et la gestion des requêtes mal formées sont classées moyennes. Le défaut lié aux en-têtes d’isolation est classé bas."
+    "La survente et la gestion des requêtes mal formées sont classées moyennes. Les défauts Unicode et d’isolation sont classés bas. Schemathesis a découvert le défaut Unicode en passe 2. Après correction, les 1 365 essais de caractères de contrôle sont refusés et les 28 témoins valides sont acceptés."
   ],
   corrections: [
     "Ajouté un verrou pessimiste à la lecture du stock effectuée dans la transaction.",
