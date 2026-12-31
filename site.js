@@ -14,12 +14,15 @@ for (const [index, chapter] of chapters.entries()) {
   select.add(new Option(String(index + 1).padStart(2, "0") + " · " + chapter.dataset.title, index));
 }
 
-function render() {
+function requestedPage() {
   const aliases = {chiffres: "methodologie", outils: "schemathesis", survente: "corrections",
     panier: "validation", contributions: "conclusion"};
   const fragment = location.hash.slice(1);
-  const requested = chapters.findIndex(chapter => chapter.id === (aliases[fragment] ?? fragment));
-  position = Math.max(0, requested);
+  return Math.max(0, chapters.findIndex(chapter => chapter.id === (aliases[fragment] ?? fragment)));
+}
+
+function render() {
+  position = requestedPage();
   chapters.forEach((chapter, index) => { chapter.hidden = index !== position; });
   if (document.activeElement.closest(".slide[hidden]")) document.activeElement.blur();
   select.value = position;
@@ -31,20 +34,22 @@ function render() {
 }
 
 function go(index) {
-  if (chapters[index]) location.hash = chapters[index].id;
+  if (!chapters[index]) return;
+  location.hash = chapters[index].id;
+  render();
 }
 
 previous.addEventListener("click", () => go(position - 1));
 next.addEventListener("click", () => go(position + 1));
 select.addEventListener("change", () => go(Number(select.value)));
-window.addEventListener("hashchange", render);
+window.addEventListener("hashchange", () => { if (requestedPage() !== position) render(); });
 window.addEventListener("keydown", event => {
   if (notes.open) return;
-  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("button,select,a,input")) return;
-  const destinations = {ArrowLeft: position - 1, ArrowRight: position + 1, Home: 0, End: chapters.length - 1};
-  if (Object.hasOwn(destinations, event.key)) {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest("select,input")) return;
+  const actions = {ArrowLeft: () => go(position - 1), ArrowRight: () => go(position + 1), Home: () => go(0), End: () => go(chapters.length - 1)};
+  if (Object.hasOwn(actions, event.key)) {
     event.preventDefault();
-    go(destinations[event.key]);
+    actions[event.key]();
   }
 });
 document.querySelector("#ouvrir-notes").addEventListener("click", () => {
@@ -69,7 +74,17 @@ fullScreen.addEventListener("click", async () => {
     fullScreen.hidden = true;
   }
 });
+// En plein écran, les barres et le pointeur disparaissent quand la souris ne bouge plus.
+let idleTimer;
+function wake() {
+  document.documentElement.classList.remove("idle");
+  clearTimeout(idleTimer);
+  idleTimer = setTimeout(() => document.documentElement.classList.add("idle"), 1500);
+}
+window.addEventListener("mousemove", wake);
 document.addEventListener("fullscreenchange", () => {
+  fullScreen.blur();
+  wake();
   fullScreen.textContent = document.fullscreenElement ? "Quitter le plein écran" : "Plein écran";
 });
 

@@ -16,13 +16,18 @@ const oralContent = {
   ],
   architecture: [
     "Déployé React, Spring Boot et PostgreSQL, avec Spring Security sur l’API.",
-    "Le navigateur présente le JWT. Le serveur décide selon le rôle et le propriétaire.",
-    "Le calcul du total utilise les prix du serveur. La base est accessible sur le réseau interne."
+    "Suivre une commande. React envoie seulement l’adresse et le JWT, jamais le prix. L’entrée de l’API vérifie la signature et relit le rôle en base. Le contrôleur refuse tout champ inconnu. Le service vérifie le propriétaire, verrouille le stock et calcule le total. PostgreSQL enregistre tout dans une seule transaction.",
+    "Le navigateur n’est jamais cru, le serveur vérifie et recalcule tout. La base est accessible sur le réseau interne, sans port publié."
   ],
   stride: [
-    "Classé 16 menaces potentielles selon les six familles STRIDE.",
-    "La méthode guide le choix des contrôles avant les tests. Une menace décrit ce qui pourrait arriver. On évalue la vraisemblance et l’impact avant de vérifier les protections. Actifs sensibles : identifiants, jetons, commandes, prix et stock. Surfaces : formulaires, panier et routes REST publiques, privées et ADMIN.",
-    "Expliquer la divulgation possible d’une commande et la vérification de son propriétaire."
+    "Classé 16 menaces potentielles selon les six familles STRIDE : Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege.",
+    "La méthode guide le choix des contrôles avant les tests. Une menace décrit ce qui pourrait arriver, ce n’est pas une faille trouvée. Actifs sensibles : identifiants, jetons, commandes, prix et stock. Surfaces : formulaires, panier et routes REST publiques, privées et ADMIN.",
+    "Choisir une menace par famille et la raconter. Exemple IDOR : Bob change le numéro dans l’adresse pour lire la commande d’Alice. L’API cherche la commande par numéro et par propriétaire, et répond 404 pour ne pas révéler qu’elle existe."
+  ],
+  priorites: [
+    "Donné à chaque menace une vraisemblance et un impact de 1 à 3. Le score est leur produit, calculé sans les protections.",
+    "Une vraisemblance de 3 veut dire sans compte et immédiatement, 2 avec un compte USER, 1 avec un accès rare. Un impact de 3 touche toute l’application. Le jeton falsifié obtient 3 × 3 = 9. La priorité est haute à partir de 6.",
+    "9 menaces hautes, 6 moyennes et 1 basse. Après les protections, le risque restant est moyen pour quatre d’entre elles et faible pour les autres. La survente, classée moyenne, s’est révélée réelle pendant l’audit."
   ],
   methodologie: [
     "Combiné l’audit manuel, l’analyse dynamique, l’analyse statique et les tests du contrat.",
