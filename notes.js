@@ -77,7 +77,7 @@ const oralContent = {
   validation: [
     "Comparé les résultats avant et après pour chaque défaut avec les preuves ciblées du dépôt.",
     "Une série de résultats mesure le comportement précis qui posait problème.",
-    "Survente : 30 séries avec survente sur 30 avant, zéro sur 30 après. Panier : sur 1 200 séries par version, les erreurs 500 passent de 711 à zéro, avec 617 réponses 409 après correction. Les 18 tests JUnit réussis figurent dans le journal archivé ; les 20 réussis sont documentés par le README après les ajouts. "
+    "Survente : 30 séries avec survente sur 30 avant, zéro sur 30 après. Panier : sur 1 200 séries par version, les erreurs 500 passent de 711 à zéro, avec 617 réponses 409 après correction."
   ],
   asvs: [
     "Comparé 28 exigences de la matrice ASVS 5.0.0 aux protections et aux preuves du projet.",
