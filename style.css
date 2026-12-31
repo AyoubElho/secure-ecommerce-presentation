@@ -286,11 +286,16 @@ h1{font-size:7.5cqw;font-weight:800;letter-spacing:-.035em;white-space:nowrap}.h
 }
 
 @media(min-width:761px) and (min-aspect-ratio:4/5){
- #vulnerabilites .cases{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.15cqw}
- #vulnerabilites .cases article{padding:1.25cqw}
- #vulnerabilites .case-top{gap:.65cqw}
- #vulnerabilites .cases .cap{width:5.2cqw;min-width:5.2cqw;min-height:4.5cqw}
- #vulnerabilites .cases .cap .ico{width:2.9cqw;height:2.9cqw}
+ #vulnerabilites .cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15cqw;align-content:center}
+ #vulnerabilites .cases article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:1cqw;padding:1.1cqw 1.3cqw;border-radius:1.6cqw}
+ #vulnerabilites .case-top{grid-column:1/-1;gap:.7cqw;margin-bottom:.55cqw}
+ #vulnerabilites .cases .cap{width:3.5cqw;min-width:3.5cqw;min-height:3cqw;border-radius:.85cqw}
+ #vulnerabilites .cases .cap .ico{width:1.9cqw;height:1.9cqw}
+ #vulnerabilites .cases h3{grid-column:1/-1;margin-bottom:.3cqw}
+ #vulnerabilites .cases .phase{grid-column:1;margin:.2cqw 0 .45cqw}
+ #vulnerabilites .cases article>p:last-of-type{grid-column:1;margin:0;font-size:1.28cqw;line-height:1.35}
+ #vulnerabilites .solved{grid-area:3/2/5/3;margin:0;padding:.65cqw .75cqw;border-radius:.85cqw}
+ #vulnerabilites .solved p{line-height:1.32}
 }
 
 .demo-copy .demo-access{display:inline-block;margin:0 0 1em;padding:.48em .8em;border-radius:1em;background:var(--mist);color:var(--mark);font-weight:700}
