@@ -225,7 +225,8 @@ h1{font-size:7.5cqw;font-weight:800;letter-spacing:-.035em;white-space:nowrap}.h
 .notes-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.6rem;background:var(--blue);color:#fff}
 .notes-header button{border:0;border-radius:99px;padding:.45em 1.2em;background:#fff;color:var(--mark);font-weight:700}
 .notes-body{padding:1.4rem 1.6rem 1.8rem}.notes-body h2{margin-bottom:1rem;font-size:1.8rem}.notes-body h3{margin:1.2rem 0 .3rem;color:var(--mark);font-size:1.1rem}
-.notes-body p{max-width:66ch;color:var(--text)}
+.notes-list{max-width:66ch;margin:0;padding-left:1.2rem;list-style-type:"–  ";color:var(--text)}
+.notes-list li+li{margin-top:.3rem}
 
 /* Plein écran : la page remplit l'écran, les barres reviennent au survol */
 :root:fullscreen body{display:grid;align-content:center;min-height:100svh;overflow:hidden}

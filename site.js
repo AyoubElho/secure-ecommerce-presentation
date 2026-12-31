@@ -59,9 +59,14 @@ document.querySelector("#ouvrir-notes").addEventListener("click", () => {
   for (const [title, description] of chapterNotes[chapter.id]) {
     const heading = document.createElement("h3");
     heading.textContent = title;
-    const paragraph = document.createElement("p");
-    paragraph.textContent = description;
-    notesContent.append(heading, paragraph);
+    const list = document.createElement("ul");
+    list.className = "notes-list";
+    for (const point of description.trim().split(/(?<=[.!?])\s+/u)) {
+      const item = document.createElement("li");
+      item.textContent = point;
+      list.append(item);
+    }
+    notesContent.append(heading, list);
   }
   notes.showModal();
 });
