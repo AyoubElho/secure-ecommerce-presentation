@@ -15,7 +15,7 @@ for (const [index, chapter] of chapters.entries()) {
 }
 
 function requestedPage() {
-  const aliases = {chiffres: "methodologie", outils: "schemathesis", survente: "corrections",
+  const aliases = {"resultats-initiaux": "vulnerabilites", chiffres: "methodologie", outils: "schemathesis", survente: "corrections",
     panier: "validation", contributions: "conclusion"};
   const fragment = location.hash.slice(1);
   return Math.max(0, chapters.findIndex(chapter => chapter.id === (aliases[fragment] ?? fragment)));
